@@ -46,11 +46,11 @@ Per proteggere i circuiti integrati dall'umidità e dagli schizzi d'acqua, il si
 
 ### Riferimenti Grafici nel Repository
 * **Schema Breadboard (Fritzing)**:
- ![schema fritzing](`../img/schema_fritzing.jpg`)
+ ![schema fritzing](../img/schema_fritzing.jpg)
 * **Schema Circuitale Completo**:
- ![schema circuitale](`../img/schema_circuitale.jpg`)
+ ![schema circuitale](../img/schema_circuitale.jpg)
 * **Layout Fisico e Foto del Prototipo**:
- ![prototipo circuitale](`../img/circuito.jpg`)
+ ![prototipo circuitale](../img/circuito.jpg)
 
 ---
 
