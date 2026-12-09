@@ -18,7 +18,7 @@ Anziché reagire a una soglia singola (che introdurrebbe commutazioni continue c
 
 La funzione `gestisciFSM()` in `fsm.ino` implementa una FSM deterministica e non bloccante (basata su `millis()`, senza `delay()` bloccanti) articolata in **6 stati**:
 
-![Architettura FSM](../img/Macchina_stati_finiti.jpg)
+![Architettura FSM](../img/Macchina_stati _finiti.jpg)
 
 ---
 
