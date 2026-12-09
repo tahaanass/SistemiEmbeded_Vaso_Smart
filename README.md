@@ -117,7 +117,7 @@ Il basilico presenta requisiti agronomici stringenti: è sensibile allo stress i
 
 Il microcontrollore non blocca mai l'esecuzione con delay sincroni: ogni decisione è regolata da una Macchina a Stati Finiti cooperativa aggiornata periodicamente da un loop non bloccante.
 
-![Diagramma Transizioni FSM](img/fsm.png)
+![Diagramma Transizioni FSM](img/Macchina_stati_finiti.jpg)
 
 Per l'approfondimento matematico delle soglie e delle transizioni, consulta **[`docs/FSM_Isteresi.md`](docs/FSM_Isteresi.md)**.
 
