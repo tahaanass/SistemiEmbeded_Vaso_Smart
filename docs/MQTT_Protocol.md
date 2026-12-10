@@ -104,8 +104,7 @@ L'architettura in `mqtt_wifi.ino` garantisce la **piena autonomia locale anche i
 
 ---
 
-
-## 4. Alternativa Grafica: MQTT Explorer (Consigliata)
+## 4. Grafici: MQTT Explorer 
 
 Per monitorare i grafici storici e inviare comandi senza riga di comando:
 1. Scarica e avvia **MQTT Explorer**.
