@@ -17,7 +17,6 @@ flowchart LR
     subgraph CLIENTS ["Client di Monitoraggio & Controllo"]
         direction TB
         EXP["<b>MQTT Explorer</b><br/>Dashboard Grafica"]:::client
-        CLI["<b>Mosquitto CLI</b><br/>mosquitto_pub / sub"]:::client
         PY["<b>Python Logger</b><br/>CSV & Grafici Matplotlib"]:::client
     end
 
@@ -25,7 +24,6 @@ flowchart LR
     BROKER -->|"SUBSCRIBE (Asincrono)<br/>mode/stato, fsm/stato, luce/stato"| ESP
 
     BROKER <-->|"TCP 1883"| EXP
-    BROKER <-->|"TCP 1883"| CLI
     BROKER -->|"Sub Telemetria"| PY
 
     linkStyle default stroke:#8ab4f8,stroke-width:2px;
