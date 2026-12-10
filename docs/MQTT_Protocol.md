@@ -32,7 +32,7 @@ flowchart LR
 ```
 
 
-### Specifiche di Connessione (`vasoSmart1.ino` / `mqtt_wifi.ino`)
+### Specifiche di Connessione (`vasoSmart.ino` / `mqtt_wifi.ino`)
 * **Broker MQTT**: `mqtt.atrent.it`
 * **Porta**: `1883` (TCP standard non crittografato, senza autenticazione)
 * **Client ID**: `ESP32_VasoSmart`
