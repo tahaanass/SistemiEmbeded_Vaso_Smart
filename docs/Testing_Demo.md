@@ -37,17 +37,6 @@ Apri il **Serial Monitor** di Arduino IDE impostando **115200 baud** e invia uno
 
 ## Matrice dei Test Case (Validazione Funzionale)
 
-| ID | Scenario di Test | Procedura / Input | Risultato Atteso |
-|---|---|---|---|
-| **TC-01** | **Boot & Fallback Offline** | Avvia l'ESP32 con Wi-Fi non raggiungibile. | L'OLED mostra `VASO SMART / Avvio sensori...`; dopo il timeout Wi-Fi (5 s) la seriale stampa `Modalita OFFLINE` e la FSM entra regolarmente in `STATO_MONITORAGGIO`. |
-| **TC-02** | **Safety Interlock Reale (Acqua)** | Estrai il sensore livello acqua (`GPIO 33`) dal serbatoio (`analogRead <= 800`). | Passaggio immediato a `STATO_ERRORE`, tutti i relè spenti, OLED con schermata `!! ALLARME ACQUA !!` a colori invertiti ogni 500 ms. Reinserendo il sensore torna in `STATO_MONITORAGGIO`. |
-| **TC-03** | **Irrigazione Auto & Timeout 4 s** | In modalità `ROBOT`, con serbatoio `OK`, lascia la sonda terreno all'aria (`0.0% < 30%`). | La FSM entra in `STATO_IRRIGAZIONE`, il relè Ch 1 (`GPIO 26`) si attiva e si spegne automaticamente allo scadere di `MAX_POMPA_RUN_MS` (`4000 ms`). |
-| **TC-04** | **Cooldown Obbligatorio 60 s** | Subito dopo `TC-03`, mantieni la sonda asciutta (`0.0%`). | La pompa **non** riparte finché non sono trascorsi `60000 ms` (`COOLDOWN_POMPA_MS`) da `ultimoSpegnimentoPompa`. |
-| **TC-05** | **Commutazione Giorno / Notte** | Copri la fotoresistenza LDR (`GPIO 35`) superando `SOGLIA_LDR_NOTTE` (`2500`). | Il flag `isGiorno` passa a `false`, l'OLED mostra `Mode: NOTTE [BUIO]` e si applicano le soglie notturne (`Pompa < 20%`, `Ventola > 24 °C`). |
-| **TC-06** | **Override Manuale & Stop** | Invia `m`, poi `v` da Serial Monitor (o `MAN` + `VENTILAZIONE` via MQTT), poi `s` o `o`. | La ventola (`GPIO 25`) si accende su comando; con `s` o `o` si arresta immediatamente e la FSM torna in `STATO_MONITORAGGIO`. |
-
-## Matrice dei Test Case (Validazione Funzionale)
-
 | ID | Scenario di Test | Procedura / Input | Risultato Atteso | Evidenza (Foto / GIF / Video) |
 |---|---|---|---|---|
 | **TC-01** | **Boot & Fallback Offline** | Avvia l'ESP32 con Wi-Fi non raggiungibile. | L'OLED mostra `VASO SMART / Avvio sensori...`; dopo il timeout Wi-Fi (5 s) la seriale stampa `Modalita OFFLINE` e la FSM entra in `STATO_MONITORAGGIO`. | <img src="../img/tc01_boot_offline.jpg" width="220" alt="TC-01 Boot Offline" /> |
