@@ -75,16 +75,17 @@ Il basilico presenta requisiti agronomici stringenti: è sensibile allo stress i
 
 ![Prototipo e Circuito](img/circuito.png)
 
+
 | Componente | Interfaccia ESP32 | Tensione Bus | Categoria Componente |
 | :--- | :--- | :--- | :--- |
-| **ESP32 DevKit V1** | — | 5V (VIN) / 3.3V Logic | Elaborazione centrale |
-| **SEN0193 (Umidità Terreno)** | **GPIO 34 (ADC1_CH6)** | 3.3V | Input Analogico |
+| **ESP32 DevKit V1** | — | 5V (USB/VIN) / 3.3V Logic | Elaborazione centrale |
+| **Sonda Terreno (a due rebbi)** | **GPIO 36 (ADC1_CH0)** | 3.3V | Input Analogico |
 | **Fotoresistenza LDR + R 10kΩ** | **GPIO 35 (ADC1_CH7)** | 3.3V | Input Analogico (Partitore) |
-| **Galleggiante Serbatoio** | **GPIO 32 (Input Pull-up)**| 3.3V | Input Digitale Fail-Safe |
-| **DHT11 (Temp. / Umidità Aria)**| **GPIO 4 (1-Wire)** | 3.3V | Input Digitale |
+| **Sensore Livello Acqua** | **GPIO 33 (ADC1_CH5)** | 3.3V | Input Analogico (Safety Interlock) |
+| **DHT11 (Temp. / Umidità Aria)** | **GPIO 4 (1-Wire)** | 3.3V | Input Digitale |
 | **Display OLED SSD1306** | **GPIO 21 (SDA), 22 (SCL)** | 3.3V | Bus I2C (0x3C) |
-| **Modulo 4 Relè Optoisolati** | **GPIO 26, 25, 16** | 5V VCC / 3.3V Logic | Uscite Digitali (Active-LOW) |
-| **Carichi 5V (Pompa, Fan, Mist)**| Uscite contatti Relè | 5V DC Esterna | Attuatori Idraulici/Aeraulici |
+| **Modulo 2 Relè Optoisolati** | **GPIO 26, 25** *(13 predisposto)* | 4×AA (~4.8–6V) / 3.3V Logic | Uscite Digitali (Active-LOW) |
+| **Carichi 5V (Pompa, Fan; Mist pred.)** | Uscite contatti Relè (NO) | 4×AA Esterna (~4.8–6V DC) | Attuatori Idraulici/Aeraulici |
 
 > **Vincolo Hardware Critico (ADC1 vs ADC2)**:  
 > Sull'architettura ESP32, il convertitore `ADC2` condivide il multiplexer e il clock interno con il sottosistema radio Wi-Fi. Quando la connessione Wi-Fi o lo stack MQTT è operativo, le letture sui pin dell'ADC2 restituiscono errori o valori nulli.  
