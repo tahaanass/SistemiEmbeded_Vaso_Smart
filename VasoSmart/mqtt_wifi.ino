@@ -86,6 +86,7 @@ void initWiFiAndMQTT() {
   Serial.printf("[WiFi] Connessione in corso alla rete: %s\n", WIFI_SSID);
   WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
 
+  // Tentativo di connessione iniziale con timeout non bloccante
   unsigned long tStart = millis();
   while (WiFi.status() != WL_CONNECTED && millis() - tStart < 5000) {
     delay(250);
