@@ -9,8 +9,8 @@
 #include "config.h"
 
 // Credenziali Rete Wi-Fi e Broker MQTT
-const char* WIFI_SSID     = "Taha";               // Nome della propria rete 
-const char* WIFI_PASSWORD = "PastaConTonno";      // Password della rete
+const char* WIFI_SSID     = "WI-FI_name";               // Nome della propria rete 
+const char* WIFI_PASSWORD = "Password_WI-FI_name";      // Password della rete
 const char* MQTT_SERVER   = "mqtt.atrent.it";     // Broker MQTT
 const int   MQTT_PORT     = 1883;                 // Porta TCP standard
 const char* MQTT_CLIENT_ID = "ESP32_VasoSmart";   // Client ID per il broker MQTT
