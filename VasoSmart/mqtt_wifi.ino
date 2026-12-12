@@ -86,14 +86,10 @@ void initWiFiAndMQTT() {
   Serial.printf("[WiFi] Connessione in corso alla rete: %s\n", WIFI_SSID);
   WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
 
-  // Attende fino a 10 secondi per verificare la connessione alla rete Wi-Fi.
-  // Se la connessione viene stabilita, stampa l'indirizzo IP assegnato al dispositivo.
-  if (WiFi.waitForConnectResult(10000) == WL_CONNECTED) {
-    Serial.printf("[WiFi] Connesso con successo! IP Assegnato: %s\n", WiFi.localIP().toString().c_str());
-  } else {
-    Serial.println("[WiFi] Rete non disponibile. Il sistema continuerà in modalità OFFLINE.");
-    // In caso contrario, segnala l'indisponibilità della rete e consente al sistema
-    // di proseguire il funzionamento in modalità offline.
+  unsigned long tStart = millis();
+  while (WiFi.status() != WL_CONNECTED && millis() - tStart < 5000) {
+    delay(250);
+    Serial.print(".");
   }
 
   if (WiFi.status() == WL_CONNECTED) {

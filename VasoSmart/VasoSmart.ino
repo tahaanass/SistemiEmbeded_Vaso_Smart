@@ -2,7 +2,7 @@
 ================================================================================
   PROGETTO: Vaso Smart Closed-Loop (Firmware Modulare per Arduino IDE)
   TARGET: ESP32 Dev Module
-  PIANTA TARGET: Basilico
+  PIANTA TARGET: Pianta Grassa (Generico)
 ================================================================================
 */
 

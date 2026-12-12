@@ -17,7 +17,7 @@ static void gestisci_fms_OFF();
 void gestisciFSM() {
   unsigned long ora = millis();
   // ---------------------------------------------------------------------------
-  // SAFETY INTERLOCK PRIMARIO (Priorità Assoluta)
+  // SAFETY INTERLOCK PRIMARIO
   // Se manca acqua nel serbatoio o è forzata la simulazione allarme, la FSM
   // transita immediatamente allo STATO_ERRORE spegnendo gli attuatori.
   // ---------------------------------------------------------------------------
@@ -26,7 +26,7 @@ void gestisciFSM() {
   }
 
   // ---------------------------------------------------------------------------
-  // CALCOLO SOGLIE D'ISTERESI DINAMICHE (Settataggio Circadiano Basilico)
+  // CALCOLO SOGLIE D'ISTERESI DINAMICHE
   // ---------------------------------------------------------------------------
   float targetPompaON    = isGiorno ? 30.0 : 20.0;
   float targetPompaOFF   = isGiorno ? 50.0 : 40.0;

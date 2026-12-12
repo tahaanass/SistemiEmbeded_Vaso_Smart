@@ -13,7 +13,7 @@ void initDisplay() {
     oled.setTextSize(1);
     oled.setTextColor(SSD1306_WHITE);
     oled.setCursor(10, 20);
-    oled.println("VASO SMART BASILICO");
+    oled.println("VASO SMART");
     oled.setCursor(10, 40);
     oled.println("Inizializzazione...");
     oled.display();
