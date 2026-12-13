@@ -1,6 +1,6 @@
-# Vaso Smart Closed-Loop: Sistema Embedded IoT per il Microclima e l'Irrigazione del Basilico 
+# Vaso Smart Closed-Loop: Sistema Embedded IoT per il Microclima e l'Irrigazione per una pianta grassa
 
-Sistema embedded per il monitoraggio ed il controllo autonomo in retroazione (*closed-loop*) del microclima e dell'irrigazione per una pianta di **basilico** coltivata in vaso da interni.
+Sistema embedded per il monitoraggio ed il controllo autonomo in retroazione (*closed-loop*) del microclima e dell'irrigazione di una **pianta grassa** coltivata in vaso da interni.
 
 Il firmware è sviluppato per microcontrollore **ESP32** in ambiente Arduino C++ e adotta un'architettura **non bloccante** guidata da una **Macchina a Stati Finiti (FSM)**. Il sistema integra algoritmi di **isteresi dinamica circadiana (Giorno/Notte)**, strategie di **condizionamento del segnale** (oversampling con rigetto dei picchi), meccanismi di **Safety Interlock** hardware/software e un'infrastruttura di telemetria e controllo remoto bidirezionale via **MQTT** su Wi-Fi.
 
@@ -24,7 +24,7 @@ Il firmware è sviluppato per microcontrollore **ESP32** in ambiente Arduino C++
 
 ## Obiettivi Ingegneristici & Approccio Closed-Loop
 
-Il basilico presenta requisiti agronomici stringenti: è sensibile allo stress idrico ma teme i ristagni d'acqua e l'asfissia radicale, terreno fertile per patogeni fungini.
+Le piante grasse temono i ristagni idrici e l'eccesso di umidità nel substrato, che favoriscono marciumi radicali e muffe, pur necessitando di un microclima controllato e di una leggera umidificazione ambientale quando l'aria interna è eccessivamente secca. Il progetto affronta l'interazione con il mondo fisico tramite tre pilastri:
 
 ### Principi cardine di progetto:
 - **Controllo Retroazionato Negativo**: Il controller calcola l'errore $e(t) = r(t) - y(t)$ e comanda gli attuatori finché il valore misurato $y(t)$ non rientra nella finestra tollerata.
