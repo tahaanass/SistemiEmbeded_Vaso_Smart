@@ -49,28 +49,30 @@ Il firmware distingue l'origine di ogni attivazione tramite i flag `modalitaManu
 
 ---
 
-## Isteresi Dinamica Giorno / Notte (Botanica del Basilico)
+## Isteresi Dinamica Giorno / Notte 
 
 Le soglie di intervento sono calcolate dinamicamente in `fsm.ino` in base al flag booleano `isGiorno` (rilevato dalla fotoresistenza LDR su `GPIO 35` rispetto a `SOGLIA_LDR_NOTTE = 2500`, oppure forzato manualmente in modalità `MAN`):
 
 | Attuatore | Variabile Controllata | Modalità | Soglia ON ($S_{\text{ON}}$) | Soglia OFF ($S_{\text{OFF}}$) | Banda Morta (Isteresi) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Mini Pompa 5V** | Umidità Terreno (`umiditaTerrenoPct`) | **GIORNO** (`isGiorno == true`) | **< 30.0 %** | **$\ge$ 50.0 %** | **20.0 %** |
-| | | **NOTTE** (`isGiorno == false`) | **< 20.0 %** | **$\ge$ 40.0 %** | **20.0 %** |
-| **Ventola 5V** | Temp. Aria (`temperaturaAria`) | **GIORNO** (`isGiorno == true`) | **> 28.0 °C** | **$\le$ 25.0 °C** | **3.0 °C** |
-| | | **NOTTE** (`isGiorno == false`) | **> 24.0 °C** | **$\le$ 22.0 °C** | **2.0 °C** |
-| **Nebulizzatore** *(predisposto)* | Umidità Aria (`umiditaAria`) | **GIORNO** (`isGiorno == true`) | **< 40.0 %** | **$\ge$ 55.0 %** | **15.0 %** |
-| | | **NOTTE** (`isGiorno == false`) | **< 30.0 %** | **$\ge$ 45.0 %** | **15.0 %** |
+| **Mini Pompa 5V** (`GPIO 26`) | Umidità Terreno (`umiditaTerrenoPct`) | **GIORNO** (`isGiorno == true`) | **< 10.0 %** | **$\ge$ 25.0 %** | **15.0 %** |
+| | | **NOTTE** (`isGiorno == false`) | **< 5.0 %** | **$\ge$ 15.0 %** | **10.0 %** |
+| **Ventola 5V** (`GPIO 25`) | Temp. Aria (`temperaturaAria`) | **GIORNO** (`isGiorno == true`) | **> 32.0 °C** | **$\le$ 28.0 °C** | **4.0 °C** |
+| | | **NOTTE** (`isGiorno == false`) | **> 25.0 °C** | **$\le$ 22.0 °C** | **3.0 °C** |
+| **Nebulizzatore** (`GPIO 13`) | Umidità Aria (`umiditaAria`) | **GIORNO** (`isGiorno == true`) | **< 30.0 %** | **$\ge$ 40.0 %** | **10.0 %** |
+| | | **NOTTE** (`isGiorno == false`) | **< 20.0 %** | **$\ge$ 30.0 %** | **10.0 %** |
+
 
 ### Giustificazione Ingegneristica e Agronomica
-1. **Riduzione Idrica Notturna**: di notte la traspirazione stomatica del basilico (*Ocimum basilicum*) diminuisce sensibilmente. Abbassare la soglia di irrigazione dal 30% al 20% evita ristagni notturni che favorirebbero marciumi radicali (*Pythium* e *Fusarium*).
-2. **Protezione dei Relè (*Anti-Chattering*)**: l'ampia banda morta (es. 20% sul terreno e 2–3 °C sull'aria) impedisce che piccole oscillazioni del segnale analogico intorno a un singolo valore facciano scattare ripetutamente i contatti meccanici dei relè.
+1. **Prevenzione dei Marciumi Radicali (*Soak & Dry*)**: le piante grasse richiedono che il substrato drenante asciughi quasi completamente tra un ciclo e l'altro. Le soglie di irrigazione basse (< 10% di giorno, < 5% di notte) evitano ristagni idrici pericolosi per le radici.
+2. **Gestione Termica e Umidità Controllata**: le succulente tollerano temperature diurne elevate fino a ~32 °C prima di richiedere ventilazione forzata; il nebulizzatore interviene solo quando l'aria scende sotto il 30% (20% di notte) per contrastare ambienti interni troppo secchi senza creare condensa eccessiva.
+3. **Protezione dei Relè (*Anti-Chattering*)**: l'ampia banda morta (10–15% sul terreno, 3–4 °C sull'aria, 10% sull'umidità) impedisce che piccole oscillazioni del segnale analogico intorno a un singolo valore facciano scattare ripetutamente i contatti meccanici dei relè.
 
 ---
 
 ## Safety Interlock e Temporizzazioni di Sicurezza
 
-Le costanti di protezione definite in `vasoSmart1.ino` garantiscono il funzionamento sicuro anche in caso di guasti ai sensori:
+Le costanti di protezione definite in `vasoSmart.ino` garantiscono il funzionamento sicuro anche in caso di guasti ai sensori:
 
 1. **Prevalenza Assoluta del Serbatoio (`STATO_ERRORE`)**:
    All'inizio di ogni chiamata a `gestisciFSM()`, la condizione `if (!percentualeAcqua || allarmeMancanzaAcqua)` forza l'ingresso immediato in `STATO_ERRORE` e chiama `fermaTuttiAttuatori()`, impedendo alla pompa di girare a secco.
