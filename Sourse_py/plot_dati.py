@@ -57,9 +57,9 @@ def plot_terreno(df):
         label="Umidita' Terreno (%)",
     )
     
-    ax.axhline(y=30.0, color="#d62728", linestyle="--", linewidth=1.2, label="Soglia ON (30%)")
-    ax.axhline(y=50.0, color="#2ca02c", linestyle="--", linewidth=1.2, label="Soglia OFF (50%)")
-    ax.axhspan(30.0, 50.0, color="#ff7f0e", alpha=0.15, label="Banda Morta Isteresi (20%)")
+    ax.axhline(y=10.0, color="#d62728", linestyle="--", linewidth=1.2, label="Soglia ON (30%)")
+    ax.axhline(y=5.0, color="#2ca02c", linestyle="--", linewidth=1.2, label="Soglia OFF (50%)")
+    ax.axhspan(10.0, 5.0, color="#ff7f0e", alpha=0.15, label="Banda Morta Isteresi (20%)")
 
     ax.set_title("Dinamica Isteresi Terreno - Sensore SEN0193", fontsize=12, fontweight="bold")
     ax.set_xlabel("Orario", fontsize=10)
@@ -139,7 +139,7 @@ def plot_umidita_aria(df):
         linewidth=2,
         label="Umidita' Aria (%)",
     )
-    ax.axhline(y=60.0, color="#005a32", linestyle="--", linewidth=1.2, label="Target Attivazione Nebulizzatore (60%)")
+    ax.axhline(y=40.0, color="#005a32", linestyle="--", linewidth=1.2, label="Target Attivazione Nebulizzatore (60%)")
 
     ax.set_title("Umidita' Relativa Atmosferica - Sensore DHT11", fontsize=12, fontweight="bold")
     ax.set_xlabel("Orario", fontsize=10)

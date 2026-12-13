@@ -45,9 +45,9 @@ titolo = fig.suptitle("VasoSmart – Telemetria Giornata: " + Luce_stato + " Sta
 # --- 0) Umidità terreno ---
 ax_terr = axes[0]
 (line_terr,) = ax_terr.plot([], [], color="#1f77b4", lw=2, label="Umidità Terreno (%)")
-ax_terr.axhline(30, color="#d62728", ls="--", lw=1.2, label="Soglia ON (30%)")
-ax_terr.axhline(50, color="#2ca02c", ls="--", lw=1.2, label="Soglia OFF (50%)")
-ax_terr.axhspan(30, 50, color="#ff7f0e", alpha=0.15, label="Banda morta")
+ax_terr.axhline(10, color="#d62728", ls="--", lw=1.2, label="Soglia ON (30%)")
+ax_terr.axhline(5, color="#2ca02c", ls="--", lw=1.2, label="Soglia OFF (50%)")
+ax_terr.axhspan(10, 5, color="#ff7f0e", alpha=0.15, label="Banda morta")
 ax_terr.set_title("Umidità Terreno (SEN0193)", fontsize=10, fontweight="bold")
 ax_terr.set_ylabel("%")
 ax_terr.grid(True, ls=":", alpha=0.6)
@@ -65,7 +65,7 @@ ax_temp.legend(loc="upper right", fontsize=7)
 # --- 2) Umidità aria ---
 ax_umid = axes[2]
 (line_umid,) = ax_umid.plot([], [], color="#2ca02c", lw=2, label="Umidità Aria (%)")
-ax_umid.axhline(60, color="#005a32", ls="--", lw=1.2, label="Target Nebulizzatore (60%)")
+ax_umid.axhline(28, color="#005a32", ls="--", lw=1.2, label="Target Nebulizzatore (60%)")
 ax_umid.set_title("Umidità Aria (DHT11)", fontsize=10, fontweight="bold")
 ax_umid.set_ylabel("%")
 ax_umid.set_xlabel("Orario")
@@ -103,6 +103,7 @@ def on_message(client, userdata, msg):
             count -= 1
 
             if count == 0:
+                ora_dt = datetime.now()
                 ora_attuale = datetime.now().strftime("%Y-%m-%d %H:%M:%S") 
 
                 media_Topic = {}
@@ -119,7 +120,7 @@ def on_message(client, userdata, msg):
                     ])
 
                 for chiave in list_save:
-                    msg_queue.put((chiave, media_Topic[chiave], ora_attuale))
+                    msg_queue.put((chiave, media_Topic[chiave], ora_dt))
                 
                 dati.clear()
                 count = 36
@@ -204,7 +205,8 @@ if __name__ == "__main__":
     if not os.path.exists(NOME_FILE_CSV) or os.path.getsize(NOME_FILE_CSV) == 0:  # Controllo che il csv c'è
         with open(NOME_FILE_CSV, mode="w", newline="", encoding="utf-8") as f:  # Se non c'è l'ho creo
             csv.writer(f).writerow(["tempo", "umidita_terreno", "temperatura_aria", "umidita_aria"])
-        
+    else :
+        backup()   
     # --- Client MQTT in thread separato ---
     client = mqtt.Client(client_id="App_Data_Register")
     client.on_connect = on_connect  # subscribe topic + print
@@ -225,6 +227,5 @@ if __name__ == "__main__":
     finally:
         client.loop_stop()
         client.disconnect()
-        backup()
         print("MQTT disconnesso.")
         salva_grafici()

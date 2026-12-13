@@ -13,7 +13,7 @@ void initDisplay() {
     oled.setTextSize(1);
     oled.setTextColor(SSD1306_WHITE);
     oled.setCursor(10, 20);
-    oled.println("VASO SMART");
+    oled.println("VASO SMART PIANTA");
     oled.setCursor(10, 40);
     oled.println("Inizializzazione...");
     oled.display();
@@ -114,7 +114,7 @@ void aggiornaDisplayOLED() {
   oled.print(percentualeAcqua ? "OK" : "VUOTO");
 
   oled.setCursor(0, 56);
-  oled.print("Modalita :")
+  oled.print("Modalita :");
   oled.print( modalitaManualeAttiva ? "MAN" : "ROBOT");
 
   oled.display();
