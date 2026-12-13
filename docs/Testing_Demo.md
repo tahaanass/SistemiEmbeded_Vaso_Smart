@@ -23,9 +23,9 @@ Apri il **Serial Monitor** di Arduino IDE impostando **115200 baud** e invia uno
 |---|---|---|---|
 | **`m` / `M`** | Sempre attivo | **Attiva Modalità Manuale (`MAN`)** | Imposta `modalitaManualeAttiva = true` e sospende le transizioni automatiche da sensore. |
 | **`o` / `O`** | Sempre attivo | **Ripristina Modalità Automatica (`ROBOT`)** | Azzera tutti i comandi manuali e l'allarme simulato, riportando il controllo alla FSM automatica. |
-| **`p` / `P`** | Solo in `MAN` | **Toggle Pompa** | Attiva/disattiva `comandoManualePompa` portando la FSM in `STATO_IRRIGAZIONE` (Relè Ch 1 su GPIO 26). |
-| **`v` / `V`** | Solo in `MAN` | **Toggle Ventola** | Attiva/disattiva `comandoManualeVentola` portando la FSM in `STATO_VENTILAZIONE` (Relè Ch 2 su GPIO 25). |
-| **`u` / `U`** | Solo in `MAN` | **Toggle Nebulizzatore** | Attiva/disattiva `comandoManualeNebulizzatore` (`STATO_NEBULIZZAZIONE`). *Nota: `PIN_RELAY_MIST` (GPIO 13) è commentato in `actuators.ino` nella configurazione a 2 relè.* |
+| **`p` / `P`** | Solo in `MAN` | **Toggle Pompa** | Attiva/disattiva `comandoManualePompa` portando la FSM in `STATO_IRRIGAZIONE` (Relè Ch 1 su `GPIO 26`). |
+| **`v` / `V`** | Solo in `MAN` | **Toggle Ventola** | Attiva/disattiva `comandoManualeVentola` portando la FSM in `STATO_VENTILAZIONE` (Relè Ch 2 su `GPIO 25`). |
+| **`u` / `U`** | Solo in `MAN` | **Toggle Nebulizzatore** | Attiva/disattiva `comandoManualeNebulizzatore` portando la FSM in `STATO_NEBULIZZAZIONE` (Relè Ch 3 su `GPIO 13`). |
 | **`g` / `G`** | Solo in `MAN` | **Forza `GIORNO`** | Imposta `isGiorno = true` (visibile su OLED e telemetria MQTT). |
 | **`n` / `N`** | Solo in `MAN` | **Forza `NOTTE`** | Imposta `isGiorno = false` (visibile su OLED e telemetria MQTT). |
 | **`a` / `A`** | Solo in `MAN` | **Toggle Allarme Acqua** | Simula `allarmeMancanzaAcqua`: la FSM salta subito in `STATO_ERRORE`, ferma tutti i relè e mostra `!! ALLARME ACQUA !!` lampeggiante sull'OLED. |
@@ -37,13 +37,14 @@ Apri il **Serial Monitor** di Arduino IDE impostando **115200 baud** e invia uno
 
 ## Matrice dei Test Case (Validazione Funzionale)
 
-| ID | Scenario di Test | Procedura / Input | Risultato Atteso | Evidenza (Foto / GIF / Video) |
-|---|---|---|---|---|
-| **TC-01** | **Boot & Fallback Offline** | Avvia l'ESP32 con Wi-Fi non raggiungibile. | L'OLED mostra `VASO SMART / Avvio sensori...`; dopo il timeout Wi-Fi (5 s) la seriale stampa `Modalita OFFLINE` e la FSM entra in `STATO_MONITORAGGIO`. | <img src="../img/tc01_boot_offline.jpg" width="220" alt="TC-01 Boot Offline" /> |
-| **TC-02** | **Safety Interlock Reale (Acqua)** | Estrai il sensore livello acqua (`GPIO 33`) dal serbatoio (`analogRead <= 800`). | Passaggio immediato a `STATO_ERRORE`, tutti i relè spenti, OLED con schermata `!! ALLARME ACQUA !!` a colori invertiti ogni 500 ms. | [Video completo](../img/tc02_allarme_acqua.mp4) |
-| **TC-03** | **Irrigazione Auto & Timeout 4 s** | In modalità `ROBOT`, con serbatoio `OK`, lascia la sonda terreno all'aria (`0.0% < 30%`). | La FSM entra in `STATO_IRRIGAZIONE`, il relè Ch 1 (`GPIO 26`) si attiva e si spegne automaticamente allo scadere di `MAX_POMPA_RUN_MS` (`4000 ms`). | [Video completo](../img/tc03_irrigazione_timeout.mp4) |
-| **TC-04** | **Cooldown Obbligatorio 60 s** | Subito dopo `TC-03`, mantieni la sonda asciutta (`0.0%`). | La pompa **non** riparte finché non sono trascorsi `60000 ms` (`COOLDOWN_POMPA_MS`) da `ultimoSpegnimentoPompa`. | <img src="../img/tc04_cooldown_seriale.jpg" width="220" alt="TC-04 Log Cooldown" /> |
-| **TC-05** | **Commutazione Giorno / Notte** | Copri la fotoresistenza LDR (`GPIO 35`) superando `SOGLIA_LDR_NOTTE` (`2500`). | Il flag `isGiorno` passa a `false`, l'OLED mostra `Mode: NOTTE [BUIO]` e si applicano le soglie notturne (`Pompa < 20%`, `Ventola > 24 °C`). | [Video completo](../img/tc05_ldr.mp4) |
-| **TC-06** | **Override Manuale & Stop** | Invia `m`, poi `v` da Serial Monitor (o `MAN` + `VENTILAZIONE` via MQTT), poi `s` o `o`. | La ventola (`GPIO 25`) si accende su comando; con `s` o `o` si arresta immediatamente e la FSM torna in `STATO_MONITORAGGIO`. | [Video completo](../img/tc06_manuale_mqtt.mp4) |
+
+| ID | Scenario di Test | Procedura / Input | Risultato Atteso |
+|---|---|---|---|
+| **TC-01** | **Boot & Fallback Offline** | Avvia l'ESP32 con Wi-Fi non raggiungibile. | L'OLED mostra `VASO SMART / Avvio sensori...`; dopo il timeout Wi-Fi (5 s) la seriale stampa `Modalita OFFLINE` e la FSM entra regolarmente in `STATO_MONITORAGGIO`. |
+| **TC-02** | **Safety Interlock Reale (Acqua)** | Estrai il sensore livello acqua (`GPIO 33`) dal serbatoio (`analogRead <= 800`). | Passaggio immediato a `STATO_ERRORE`, tutti i relè spenti, OLED con schermata `!! ALLARME ACQUA !!` a colori invertiti ogni 500 ms. Reinserendo il sensore torna in `STATO_MONITORAGGIO`. |
+| **TC-03** | **Irrigazione Auto & Timeout 4 s** | In modalità `ROBOT`, con serbatoio `OK`, lascia la sonda terreno all'aria (`0.0% < 10%`). | La FSM entra in `STATO_IRRIGAZIONE`, il relè Ch 1 (`GPIO 26`) si attiva e si spegne automaticamente allo scadere di `MAX_POMPA_RUN_MS` (`4000 ms`). |
+| **TC-04** | **Cooldown Obbligatorio 60 s** | Subito dopo `TC-03`, mantieni la sonda asciutta (`0.0%`). | La pompa **non** riparte finché non sono trascorsi `60000 ms` (`COOLDOWN_POMPA_MS`) da `ultimoSpegnimentoPompa`. |
+| **TC-05** | **Commutazione Giorno / Notte** | Copri la fotoresistenza LDR (`GPIO 35`) superando `SOGLIA_LDR_NOTTE` (`2500`). | Il flag `isGiorno` passa a `false`, l'OLED mostra `Mode: NOTTE [BUIO]` e si applicano le soglie notturne (`Pompa < 5%`, `Ventola > 25 °C`, `Mist < 20%`). |
+| **TC-06** | **Override Manuale & Stop** | Invia `m`, poi `v` (o `u`) da Serial Monitor (o `MAN` + `VENTILAZIONE`/`NEBULIZZAZIONE` via MQTT), poi `s` o `o`. | L'attuatore (`GPIO 25` o `GPIO 13`) si accende su comando; con `s` o `o` si arresta immediatamente e la FSM torna in `STATO_MONITORAGGIO`. |
 
 ---
